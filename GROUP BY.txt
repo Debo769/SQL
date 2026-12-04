@@ -1,0 +1,300 @@
+
+SQL> SELECT COUNT (*), DEPTNO
+  2  FROM EMP
+  3  WHERE JOB !='PRESIDENT'
+  4  GROUP BY DEPTNO;
+
+  COUNT(*)     DEPTNO
+---------- ----------
+         6         30
+         5         20
+         2         10
+
+SQL> 
+SQL> SELECT MAX (SAL) , JOB
+  2  FROM EMP
+  3  GROUP BY JOB;
+
+  MAX(SAL) JOB
+---------- ---------
+      1300 CLERK
+      1600 SALESMAN
+      5000 PRESIDENT
+      2975 MANAGER
+      3000 ANALYST
+
+SQL> 
+SQL> SELECT COUNT(*),DEPTNO
+  2  FROM EMP
+  3  WHERE JOB = 'MANAGER'
+  4  GROUP BY DEPTNO;
+
+  COUNT(*)     DEPTNO
+---------- ----------
+         1         30
+         1         20
+         1         10
+
+SQL> 
+SQL> SELECT DEPTNO ,AVG(SAL)
+  2  FROM EMP
+  3  WHERE DEPTNO !=20
+  4  GROUP BY DEPTNO;
+
+    DEPTNO   AVG(SAL)
+---------- ----------
+        30 1566.66667
+        10 2916.66667
+
+SQL> 
+SQL> SELECT COUNT(*),JOB
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%A%';
+SELECT COUNT(*),JOB
+                *
+ERROR at line 1:
+ORA-00937: not a single-group group function
+
+
+SQL> 
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*),JOB
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%A%'
+  4* GROUP BY JOB
+SQL> /
+
+  COUNT(*) JOB
+---------- ---------
+         3 SALESMAN
+         2 CLERK
+         2 MANAGER
+
+SQL> 
+SQL> SELECT DEPTNO,COUNT(*),AVG (SAL)
+  2  FROM EMP
+  3  WHERE SAL >2000
+  4  GROUP BY DEPTNO;
+
+    DEPTNO   COUNT(*)   AVG(SAL)
+---------- ---------- ----------
+        30          1       2850
+        20          3 2991.66667
+        10          2       3725
+
+SQL> 
+SQL> SELECT DEPTNO,SUM (SAL),COUNT(*)
+  2  FROM EMP
+  3  WHERE JOB IN 'SALESMAN'
+  4  GROUP BY DEPTNO;
+
+    DEPTNO   SUM(SAL)   COUNT(*)
+---------- ---------- ----------
+        30       5600          4
+
+SQL> 
+SQL> SELECT JOB,MAX(SAL),COUNT(*)
+  2  FROM EMP
+  3  GROUP BY JOB;
+
+JOB         MAX(SAL)   COUNT(*)
+--------- ---------- ----------
+CLERK           1300          4
+SALESMAN        1600          4
+PRESIDENT       5000          1
+MANAGER         2975          3
+ANALYST         3000          2
+
+SQL> 
+SQL> SELECT DEPTNO, MAX (SAL)
+  2  FROM EMP
+  3  GROUP BY DEPTNO;
+
+    DEPTNO   MAX(SAL)
+---------- ----------
+        30       2850
+        20       3000
+        10       5000
+
+SQL> 
+SQL> SELECT COUNT(*),SAL
+  2  FROM EMP
+  3  GROUP BY SAL;
+
+  COUNT(*)        SAL
+---------- ----------
+         1       2450
+         1       5000
+         1       1300
+         2       1250
+         1       2850
+         1       2975
+         1       1100
+         2       3000
+         1        800
+         1       1600
+         1       1500
+         1        950
+
+12 rows selected.
+
+SQL>  
+
+
+----------------------------------------
+
+HAVING CLAUSE
+
+-----------------------------------------
+
+
+
+SQL> SELECT DEPTNO,COUNT(*)
+  2  FROM EMP
+  3  WHERE JOB = 'CLERK'
+  4  GROUP BY DEPTNO
+  5  HAVING COUNT(*) >=2;
+
+    DEPTNO   COUNT(*)
+---------- ----------
+        20          2
+
+SQL> 
+SQL> SELECT DEPTNO, MAX(SAL)
+  2  DROM EMP
+  3  GROUP BY DEPTNO
+  4  HAVING COUNT (*)>=4;
+DROM EMP
+     *
+ERROR at line 2:
+ORA-00923: FROM keyword not found where expected
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DEPTNO, MAX(SAL)
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4* HAVING COUNT (*)>=4
+SQL> /
+
+    DEPTNO   MAX(SAL)
+---------- ----------
+        30       2850
+        20       3000
+
+SQL> 
+SQL> SELECT COUNT (*),JOB
+  2  FROM EMP
+  3  WHERE SAL>1200
+  4  GROUP BY JOB
+  5  HAVING MAX (SAL) >3800;
+
+  COUNT(*) JOB
+---------- ---------
+         1 PRESIDENT
+
+SQL> 
+SQL> SELECT DEPTNO,COUNT(*)
+  2  FROM EMP
+  3  WHERE JOB IN 'MANAGER'
+  4  GROUP BY DEPTNO
+  5  HAVING COUNT (*)=2;
+
+no rows selected
+
+SQL> 
+SQL> SELECT JOB, MAX (SAL)
+  2  FROM EMP
+  3  GROUP BY JOB
+  4  HAVING MAX (SAL)>2600;
+
+JOB         MAX(SAL)
+--------- ----------
+PRESIDENT       5000
+MANAGER         2975
+ANALYST         3000
+
+SQL> 
+SQL> SELECT SAL
+  2  FROM EMP
+  3  GROUP BY SAL
+  4  HAVING COUNT (*)>1;
+
+       SAL
+----------
+      1250
+      3000
+
+SQL> 
+SQL> SELECT SAL
+  2  FROM EMP
+  3  WHERE SAL IS NOT NULL
+  4  GROUP BY SAL
+  5  HAVING COUNT (*)>1;
+
+       SAL
+----------
+      1250
+      3000
+
+SQL> 
+SQL> 
+SQL> SELECT HIREDATE
+  2  FROM EMP
+  3  GROUP BY HIREDATE
+  4  HAVING COUNT (*)>1;
+
+HIREDATE
+---------
+03-DEC-81
+
+SQL> 
+SQL> SELECT AVG (SAL),DEPTNO
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4  HAVING AVG (SAL)< 3000;
+
+  AVG(SAL)     DEPTNO
+---------- ----------
+1566.66667         30
+      2175         20
+2916.66667         10
+
+SQL> 
+SQL> SELECT DEPTNO
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%A'
+  4  OR
+  5  ENAME LIKE '%S'
+  6  
+SQL> 
+SQL> 
+SQL> SELECT DEPTNO
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%A%'
+  4  OR
+  5  ENAME LIKE '%S%'
+  6  GROUP BY DEPTNO
+  7  HAVING COUNT(*)>=3;
+
+    DEPTNO
+----------
+        30
+        20
+
+SQL> 1  SELECT MIN (SAL), MAX(SAL),JOB
+  2  FROM EMP
+  3  GROUP BY JOB
+  4* HAVING MIN (SAL) > 1000 AND MAX  (SAL) <5000
+SQL> /
+
+  MIN(SAL)   MAX(SAL) JOB
+---------- ---------- ---------
+      1250       1600 SALESMAN
+      2450       2975 MANAGER
+      3000       3000 ANALYST
+

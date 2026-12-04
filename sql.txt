@@ -1,0 +1,2640 @@
+Microsoft Windows [Version 10.0.26300.9974]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Windows\System32>sqlplus
+
+SQL*Plus: Release 10.2.0.1.0 - Production on Sat Nov 21 09:27:32 2026
+
+Copyright (c) 1982, 2005, Oracle.  All rights reserved.
+
+Enter user-name: scott
+Enter password:
+
+Connected to:
+Oracle Database 10g Enterprise Edition Release 10.2.0.1.0 - Production
+With the Partitioning, OLAP and Data Mining options
+
+SQL> set lines 200 pages 200
+SQL>
+SQL>
+SQL> select * from emp;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+14 rows selected.
+
+SQL> select sal, (sal*12) annual_sal
+  2  from emp;
+
+       SAL ANNUAL_SAL
+---------- ----------
+      1250      15000
+      3000      36000
+       800       9600
+      1600      19200
+      1250      15000
+      2975      35700
+      2850      34200
+      2450      29400
+      3000      36000
+      5000      60000
+      1500      18000
+      1100      13200
+       950      11400
+      1300      15600
+
+14 rows selected.
+
+SQL> select ename||' getting sal of'|| sal
+  2  from emp;
+
+ENAME||'GETTINGSALOF'||SAL
+-----------------------------------------------------------------
+MARTIN getting sal of1250
+FORD getting sal of3000
+SMITH getting sal of800
+ALLEN getting sal of1600
+WARD getting sal of1250
+JONES getting sal of2975
+BLAKE getting sal of2850
+CLARK getting sal of2450
+SCOTT getting sal of3000
+KING getting sal of5000
+TURNER getting sal of1500
+ADAMS getting sal of1100
+JAMES getting sal of950
+MILLER getting sal of1300
+
+14 rows selected.
+
+SQL> select ename|| '  working as a  '|| job
+  2  from emp;
+
+ENAME||'WORKINGASA'||JOB
+-----------------------------------
+MARTIN  working as a  SALESMAN
+FORD  working as a  ANALYST
+SMITH  working as a  CLERK
+ALLEN  working as a  SALESMAN
+WARD  working as a  SALESMAN
+JONES  working as a  MANAGER
+BLAKE  working as a  MANAGER
+CLARK  working as a  MANAGER
+SCOTT  working as a  ANALYST
+KING  working as a  PRESIDENT
+TURNER  working as a  SALESMAN
+ADAMS  working as a  CLERK
+JAMES  working as a  CLERK
+MILLER  working as a  CLERK
+
+14 rows selected.
+
+SQL>
+SQL>
+SQL>
+SQL> select ename|| '  working in a depart no  '|| deptno
+  2  from emp;
+
+ENAME||'WORKINGINADEPARTNO'||DEPTNO
+----------------------------------------------------------------------------
+MARTIN  working in a depart no  30
+FORD  working in a depart no  20
+SMITH  working in a depart no  20
+ALLEN  working in a depart no  30
+WARD  working in a depart no  30
+JONES  working in a depart no  20
+BLAKE  working in a depart no  30
+CLARK  working in a depart no  10
+SCOTT  working in a depart no  20
+KING  working in a depart no  10
+TURNER  working in a depart no  30
+ADAMS  working in a depart no  20
+JAMES  working in a depart no  30
+MILLER  working in a depart no  10
+
+14 rows selected.
+
+SQL>
+SQL>
+
+SQL> select 'hi '|| ' good morning  '|| ename
+  2  from emp;
+
+'HI'||'GOODMORNING'||ENAME
+----------------------------
+hi  good morning  MARTIN
+hi  good morning  FORD
+hi  good morning  SMITH
+hi  good morning  ALLEN
+hi  good morning  WARD
+hi  good morning  JONES
+hi  good morning  BLAKE
+hi  good morning  CLARK
+hi  good morning  SCOTT
+hi  good morning  KING
+hi  good morning  TURNER
+hi  good morning  ADAMS
+hi  good morning  JAMES
+hi  good morning  MILLER
+
+14 rows selected.
+
+SQL>
+SQL>
+SQL> select ename || ' employee no is '|| empno
+  2  from emp;
+
+ENAME||'EMPLOYEENOIS'||EMPNO
+------------------------------------------------------------------
+MARTIN employee no is 7654
+FORD employee no is 7902
+SMITH employee no is 7369
+ALLEN employee no is 7499
+WARD employee no is 7521
+JONES employee no is 7566
+BLAKE employee no is 7698
+CLARK employee no is 7782
+SCOTT employee no is 7788
+KING employee no is 7839
+TURNER employee no is 7844
+ADAMS employee no is 7876
+JAMES employee no is 7900
+MILLER employee no is 7934
+
+14 rows selected.
+
+SQL>
+SQL>
+SQL>
+SQL> select ename ||'  join the company in  '|| hiredate|| '  and getting a sal of '|| sal
+  2  from emp;
+
+ENAME||'JOINTHECOMPANYIN'||HIREDATE||'ANDGETTINGASALOF'||SAL
+---------------------------------------------------------------------------------------------------------
+MARTIN  join the company in  28-SEP-81  and getting a sal of 1250
+FORD  join the company in  03-DEC-81  and getting a sal of 3000
+SMITH  join the company in  17-DEC-80  and getting a sal of 800
+ALLEN  join the company in  20-FEB-81  and getting a sal of 1600
+WARD  join the company in  22-FEB-81  and getting a sal of 1250
+JONES  join the company in  02-APR-81  and getting a sal of 2975
+BLAKE  join the company in  01-MAY-81  and getting a sal of 2850
+CLARK  join the company in  09-JUN-81  and getting a sal of 2450
+SCOTT  join the company in  19-APR-87  and getting a sal of 3000
+KING  join the company in  17-NOV-81  and getting a sal of 5000
+TURNER  join the company in  08-SEP-81  and getting a sal of 1500
+ADAMS  join the company in  23-MAY-87  and getting a sal of 1100
+JAMES  join the company in  03-DEC-81  and getting a sal of 950
+MILLER  join the company in  23-JAN-82  and getting a sal of 1300
+
+14 rows selected.
+
+SQL>
+SQL>
+SQL> select ename|| '  working as a '|| job|| ' and working in a derpatment no '|| deptno
+  2  from emp;
+
+ENAME||'WORKINGASA'||JOB||'ANDWORKINGINADERPATMENTNO'||DEPTNO
+----------------------------------------------------------------------------------------------------------
+MARTIN  working as a SALESMAN and working in a derpatment no 30
+FORD  working as a ANALYST and working in a derpatment no 20
+SMITH  working as a CLERK and working in a derpatment no 20
+ALLEN  working as a SALESMAN and working in a derpatment no 30
+WARD  working as a SALESMAN and working in a derpatment no 30
+JONES  working as a MANAGER and working in a derpatment no 20
+BLAKE  working as a MANAGER and working in a derpatment no 30
+CLARK  working as a MANAGER and working in a derpatment no 10
+SCOTT  working as a ANALYST and working in a derpatment no 20
+KING  working as a PRESIDENT and working in a derpatment no 10
+TURNER  working as a SALESMAN and working in a derpatment no 30
+ADAMS  working as a CLERK and working in a derpatment no 20
+JAMES  working as a CLERK and working in a derpatment no 30
+MILLER  working as a CLERK and working in a derpatment no 10
+
+14 rows selected.
+
+
+___________________________________________________________________________________________________________________________________________________________________
+
+SQL>
+Microsoft Windows [Version 10.0.26300.10075]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Windows\System32>sqlplus
+
+SQL*Plus: Release 10.2.0.1.0 - Production on Tue Nov 24 08:44:56 2026
+
+Copyright (c) 1982, 2005, Oracle.  All rights reserved.
+
+Enter user-name: scott
+Enter password:
+
+Connected to:
+Oracle Database 10g Enterprise Edition Release 10.2.0.1.0 - Production
+With the Partitioning, OLAP and Data Mining options
+
+SQL> set lines 200 pages 200;
+SQL>
+SQL> select * from emp;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+14 rows selected.
+
+SQL> select * from dual;
+
+D
+-
+X
+
+SQL>
+SQL> desc dual;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ DUMMY                                                                                                                      VARCHAR2(1)
+
+SQL>
+SQL> select 'hi' ||' bhumika '||'phone number is '|| 8910468263
+  2  from dual;
+
+'HI'||'BHUMIKA'||'PHONENUMBERIS'||891
+-------------------------------------
+hi bhumika phone number is 8910468263
+
+SQL>
+SQL> select deptno|| ' located in '|| loc|| ' city'
+  2  from dept;
+
+DEPTNO||'LOCATEDIN'||LOC||'CITY'
+----------------------------------------------------------------------
+10 located in NEW YORK city
+20 located in DALLAS city
+30 located in CHICAGO city
+40 located in BOSTON city
+
+SQL>
+SQL> select empno as eid
+  2  from emp;
+
+       EID
+----------
+      7369
+      7499
+      7521
+      7566
+      7654
+      7698
+      7782
+      7788
+      7839
+      7844
+      7876
+      7900
+      7902
+      7934
+
+14 rows selected.
+
+
+
+SQL> select empno as eid, ename employee_name
+  2  from emp;
+
+       EID EMPLOYEE_N
+---------- ----------
+      7654 MARTIN
+      7902 FORD
+      7369 SMITH
+      7499 ALLEN
+      7521 WARD
+      7566 JONES
+      7698 BLAKE
+      7782 CLARK
+      7788 SCOTT
+      7839 KING
+      7844 TURNER
+      7876 ADAMS
+      7900 JAMES
+      7934 MILLER
+
+14 rows selected.
+
+SQL> select sal, (sal*12) annual_sal
+  2  from emp;
+
+       SAL ANNUAL_SAL
+---------- ----------
+      1250      15000
+      3000      36000
+       800       9600
+      1600      19200
+      1250      15000
+      2975      35700
+      2850      34200
+      2450      29400
+      3000      36000
+      5000      60000
+      1500      18000
+      1100      13200
+       950      11400
+      1300      15600
+
+14 rows selected.
+
+SQL>
+SQL>  select ename "EmPlOyEe_name", empno "Ecode",job "Dept"
+  2  from emp;
+
+EmPlOyEe_n      Ecode Dept
+---------- ---------- ---------
+MARTIN           7654 SALESMAN
+FORD             7902 ANALYST
+SMITH            7369 CLERK
+ALLEN            7499 SALESMAN
+WARD             7521 SALESMAN
+JONES            7566 MANAGER
+BLAKE            7698 MANAGER
+CLARK            7782 MANAGER
+SCOTT            7788 ANALYST
+KING             7839 PRESIDENT
+TURNER           7844 SALESMAN
+ADAMS            7876 CLERK
+JAMES            7900 CLERK
+MILLER           7934 CLERK
+
+14 rows selected.
+
+SQL> conn hr
+Enter password:
+Connected.
+SQL>
+SQL>
+SQL> select * from tab;
+
+TNAME                          TABTYPE  CLUSTERID
+------------------------------ ------- ----------
+REGIONS                        TABLE
+COUNTRIES                      TABLE
+LOCATIONS                      TABLE
+DEPARTMENTS                    TABLE
+JOBS                           TABLE
+EMPLOYEES                      TABLE
+JOB_HISTORY                    TABLE
+EMP_DETAILS_VIEW               VIEW
+
+8 rows selected.
+
+SQL> select * from employees;
+
+EMPLOYEE_ID FIRST_NAME           LAST_NAME                 EMAIL                     PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID
+----------- -------------------- ------------------------- ------------------------- -------------------- --------- ---------- ---------- -------------- ---------- -------------
+        198 Donald               OConnell                  DOCONNEL                  650.507.9833         21-JUN-99 SH_CLERK         2600                       124            50
+        199 Douglas              Grant                     DGRANT                    650.507.9844         13-JAN-00 SH_CLERK         2600                       124            50
+        200 Jennifer             Whalen                    JWHALEN                   515.123.4444         17-SEP-87 AD_ASST          4400                       101            10
+        201 Michael              Hartstein                 MHARTSTE                  515.123.5555         17-FEB-96 MK_MAN          13000                       100            20
+        202 Pat                  Fay                       PFAY                      603.123.6666         17-AUG-97 MK_REP           6000                       201            20
+        203 Susan                Mavris                    SMAVRIS                   515.123.7777         07-JUN-94 HR_REP           6500                       101            40
+        204 Hermann              Baer                      HBAER                     515.123.8888         07-JUN-94 PR_REP          10000                       101            70
+        205 Shelley              Higgins                   SHIGGINS                  515.123.8080         07-JUN-94 AC_MGR          12000                       101           110
+        206 William              Gietz                     WGIETZ                    515.123.8181         07-JUN-94 AC_ACCOUNT       8300                       205           110
+        100 Steven               King                      SKING                     515.123.4567         17-JUN-87 AD_PRES         24000                                      90
+        101 Neena                Kochhar                   NKOCHHAR                  515.123.4568         21-SEP-89 AD_VP           17000                       100            90
+        102 Lex                  De Haan                   LDEHAAN                   515.123.4569         13-JAN-93 AD_VP           17000                       100            90
+        103 Alexander            Hunold                    AHUNOLD                   590.423.4567         03-JAN-90 IT_PROG          9000                       102            60
+        104 Bruce                Ernst                     BERNST                    590.423.4568         21-MAY-91 IT_PROG          6000                       103            60
+        105 David                Austin                    DAUSTIN                   590.423.4569         25-JUN-97 IT_PROG          4800                       103            60
+        106 Valli                Pataballa                 VPATABAL                  590.423.4560         05-FEB-98 IT_PROG          4800                       103            60
+        107 Diana                Lorentz                   DLORENTZ                  590.423.5567         07-FEB-99 IT_PROG          4200                       103            60
+        108 Nancy                Greenberg                 NGREENBE                  515.124.4569         17-AUG-94 FI_MGR          12000                       101           100
+        109 Daniel               Faviet                    DFAVIET                   515.124.4169         16-AUG-94 FI_ACCOUNT       9000                       108           100
+        110 John                 Chen                      JCHEN                     515.124.4269         28-SEP-97 FI_ACCOUNT       8200                       108           100
+        111 Ismael               Sciarra                   ISCIARRA                  515.124.4369         30-SEP-97 FI_ACCOUNT       7700                       108           100
+        112 Jose Manuel          Urman                     JMURMAN                   515.124.4469         07-MAR-98 FI_ACCOUNT       7800                       108           100
+        113 Luis                 Popp                      LPOPP                     515.124.4567         07-DEC-99 FI_ACCOUNT       6900                       108           100
+        114 Den                  Raphaely                  DRAPHEAL                  515.127.4561         07-DEC-94 PU_MAN          11000                       100            30
+        115 Alexander            Khoo                      AKHOO                     515.127.4562         18-MAY-95 PU_CLERK         3100                       114            30
+        116 Shelli               Baida                     SBAIDA                    515.127.4563         24-DEC-97 PU_CLERK         2900                       114            30
+        117 Sigal                Tobias                    STOBIAS                   515.127.4564         24-JUL-97 PU_CLERK         2800                       114            30
+        118 Guy                  Himuro                    GHIMURO                   515.127.4565         15-NOV-98 PU_CLERK         2600                       114            30
+        119 Karen                Colmenares                KCOLMENA                  515.127.4566         10-AUG-99 PU_CLERK         2500                       114            30
+        120 Matthew              Weiss                     MWEISS                    650.123.1234         18-JUL-96 ST_MAN           8000                       100            50
+        121 Adam                 Fripp                     AFRIPP                    650.123.2234         10-APR-97 ST_MAN           8200                       100            50
+        122 Payam                Kaufling                  PKAUFLIN                  650.123.3234         01-MAY-95 ST_MAN           7900                       100            50
+        123 Shanta               Vollman                   SVOLLMAN                  650.123.4234         10-OCT-97 ST_MAN           6500                       100            50
+        124 Kevin                Mourgos                   KMOURGOS                  650.123.5234         16-NOV-99 ST_MAN           5800                       100            50
+        125 Julia                Nayer                     JNAYER                    650.124.1214         16-JUL-97 ST_CLERK         3200                       120            50
+        126 Irene                Mikkilineni               IMIKKILI                  650.124.1224         28-SEP-98 ST_CLERK         2700                       120            50
+        127 James                Landry                    JLANDRY                   650.124.1334         14-JAN-99 ST_CLERK         2400                       120            50
+        128 Steven               Markle                    SMARKLE                   650.124.1434         08-MAR-00 ST_CLERK         2200                       120            50
+        129 Laura                Bissot                    LBISSOT                   650.124.5234         20-AUG-97 ST_CLERK         3300                       121            50
+        130 Mozhe                Atkinson                  MATKINSO                  650.124.6234         30-OCT-97 ST_CLERK         2800                       121            50
+        131 James                Marlow                    JAMRLOW                   650.124.7234         16-FEB-97 ST_CLERK         2500                       121            50
+        132 TJ                   Olson                     TJOLSON                   650.124.8234         10-APR-99 ST_CLERK         2100                       121            50
+        133 Jason                Mallin                    JMALLIN                   650.127.1934         14-JUN-96 ST_CLERK         3300                       122            50
+        134 Michael              Rogers                    MROGERS                   650.127.1834         26-AUG-98 ST_CLERK         2900                       122            50
+        135 Ki                   Gee                       KGEE                      650.127.1734         12-DEC-99 ST_CLERK         2400                       122            50
+        136 Hazel                Philtanker                HPHILTAN                  650.127.1634         06-FEB-00 ST_CLERK         2200                       122            50
+        137 Renske               Ladwig                    RLADWIG                   650.121.1234         14-JUL-95 ST_CLERK         3600                       123            50
+        138 Stephen              Stiles                    SSTILES                   650.121.2034         26-OCT-97 ST_CLERK         3200                       123            50
+        139 John                 Seo                       JSEO                      650.121.2019         12-FEB-98 ST_CLERK         2700                       123            50
+        140 Joshua               Patel                     JPATEL                    650.121.1834         06-APR-98 ST_CLERK         2500                       123            50
+        141 Trenna               Rajs                      TRAJS                     650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50
+        142 Curtis               Davies                    CDAVIES                   650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50
+        143 Randall              Matos                     RMATOS                    650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50
+        144 Peter                Vargas                    PVARGAS                   650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50
+        145 John                 Russell                   JRUSSEL                   011.44.1344.429268   01-OCT-96 SA_MAN          14000             .4        100            80
+        146 Karen                Partners                  KPARTNER                  011.44.1344.467268   05-JAN-97 SA_MAN          13500             .3        100            80
+        147 Alberto              Errazuriz                 AERRAZUR                  011.44.1344.429278   10-MAR-97 SA_MAN          12000             .3        100            80
+        148 Gerald               Cambrault                 GCAMBRAU                  011.44.1344.619268   15-OCT-99 SA_MAN          11000             .3        100            80
+        149 Eleni                Zlotkey                   EZLOTKEY                  011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80
+        150 Peter                Tucker                    PTUCKER                   011.44.1344.129268   30-JAN-97 SA_REP          10000             .3        145            80
+        151 David                Bernstein                 DBERNSTE                  011.44.1344.345268   24-MAR-97 SA_REP           9500            .25        145            80
+        152 Peter                Hall                      PHALL                     011.44.1344.478968   20-AUG-97 SA_REP           9000            .25        145            80
+        153 Christopher          Olsen                     COLSEN                    011.44.1344.498718   30-MAR-98 SA_REP           8000             .2        145            80
+        154 Nanette              Cambrault                 NCAMBRAU                  011.44.1344.987668   09-DEC-98 SA_REP           7500             .2        145            80
+        155 Oliver               Tuvault                   OTUVAULT                  011.44.1344.486508   23-NOV-99 SA_REP           7000            .15        145            80
+        156 Janette              King                      JKING                     011.44.1345.429268   30-JAN-96 SA_REP          10000            .35        146            80
+        157 Patrick              Sully                     PSULLY                    011.44.1345.929268   04-MAR-96 SA_REP           9500            .35        146            80
+        158 Allan                McEwen                    AMCEWEN                   011.44.1345.829268   01-AUG-96 SA_REP           9000            .35        146            80
+        159 Lindsey              Smith                     LSMITH                    011.44.1345.729268   10-MAR-97 SA_REP           8000             .3        146            80
+        160 Louise               Doran                     LDORAN                    011.44.1345.629268   15-DEC-97 SA_REP           7500             .3        146            80
+        161 Sarath               Sewall                    SSEWALL                   011.44.1345.529268   03-NOV-98 SA_REP           7000            .25        146            80
+        162 Clara                Vishney                   CVISHNEY                  011.44.1346.129268   11-NOV-97 SA_REP          10500            .25        147            80
+        163 Danielle             Greene                    DGREENE                   011.44.1346.229268   19-MAR-99 SA_REP           9500            .15        147            80
+        164 Mattea               Marvins                   MMARVINS                  011.44.1346.329268   24-JAN-00 SA_REP           7200             .1        147            80
+        165 David                Lee                       DLEE                      011.44.1346.529268   23-FEB-00 SA_REP           6800             .1        147            80
+        166 Sundar               Ande                      SANDE                     011.44.1346.629268   24-MAR-00 SA_REP           6400             .1        147            80
+        167 Amit                 Banda                     ABANDA                    011.44.1346.729268   21-APR-00 SA_REP           6200             .1        147            80
+        168 Lisa                 Ozer                      LOZER                     011.44.1343.929268   11-MAR-97 SA_REP          11500            .25        148            80
+        169 Harrison             Bloom                     HBLOOM                    011.44.1343.829268   23-MAR-98 SA_REP          10000             .2        148            80
+        170 Tayler               Fox                       TFOX                      011.44.1343.729268   24-JAN-98 SA_REP           9600             .2        148            80
+        171 William              Smith                     WSMITH                    011.44.1343.629268   23-FEB-99 SA_REP           7400            .15        148            80
+        172 Elizabeth            Bates                     EBATES                    011.44.1343.529268   24-MAR-99 SA_REP           7300            .15        148            80
+        173 Sundita              Kumar                     SKUMAR                    011.44.1343.329268   21-APR-00 SA_REP           6100             .1        148            80
+        174 Ellen                Abel                      EABEL                     011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80
+        175 Alyssa               Hutton                    AHUTTON                   011.44.1644.429266   19-MAR-97 SA_REP           8800            .25        149            80
+        176 Jonathon             Taylor                    JTAYLOR                   011.44.1644.429265   24-MAR-98 SA_REP           8600             .2        149            80
+        177 Jack                 Livingston                JLIVINGS                  011.44.1644.429264   23-APR-98 SA_REP           8400             .2        149            80
+        178 Kimberely            Grant                     KGRANT                    011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149
+        179 Charles              Johnson                   CJOHNSON                  011.44.1644.429262   04-JAN-00 SA_REP           6200             .1        149            80
+        180 Winston              Taylor                    WTAYLOR                   650.507.9876         24-JAN-98 SH_CLERK         3200                       120            50
+        181 Jean                 Fleaur                    JFLEAUR                   650.507.9877         23-FEB-98 SH_CLERK         3100                       120            50
+        182 Martha               Sullivan                  MSULLIVA                  650.507.9878         21-JUN-99 SH_CLERK         2500                       120            50
+        183 Girard               Geoni                     GGEONI                    650.507.9879         03-FEB-00 SH_CLERK         2800                       120            50
+        184 Nandita              Sarchand                  NSARCHAN                  650.509.1876         27-JAN-96 SH_CLERK         4200                       121            50
+        185 Alexis               Bull                      ABULL                     650.509.2876         20-FEB-97 SH_CLERK         4100                       121            50
+        186 Julia                Dellinger                 JDELLING                  650.509.3876         24-JUN-98 SH_CLERK         3400                       121            50
+        187 Anthony              Cabrio                    ACABRIO                   650.509.4876         07-FEB-99 SH_CLERK         3000                       121            50
+        188 Kelly                Chung                     KCHUNG                    650.505.1876         14-JUN-97 SH_CLERK         3800                       122            50
+        189 Jennifer             Dilly                     JDILLY                    650.505.2876         13-AUG-97 SH_CLERK         3600                       122            50
+        190 Timothy              Gates                     TGATES                    650.505.3876         11-JUL-98 SH_CLERK         2900                       122            50
+        191 Randall              Perkins                   RPERKINS                  650.505.4876         19-DEC-99 SH_CLERK         2500                       122            50
+        192 Sarah                Bell                      SBELL                     650.501.1876         04-FEB-96 SH_CLERK         4000                       123            50
+        193 Britney              Everett                   BEVERETT                  650.501.2876         03-MAR-97 SH_CLERK         3900                       123            50
+        194 Samuel               McCain                    SMCCAIN                   650.501.3876         01-JUL-98 SH_CLERK         3200                       123            50
+        195 Vance                Jones                     VJONES                    650.501.4876         17-MAR-99 SH_CLERK         2800                       123            50
+        196 Alana                Walsh                     AWALSH                    650.507.9811         24-APR-98 SH_CLERK         3100                       124            50
+        197 Kevin                Feeney                    KFEENEY                   650.507.9822         23-MAY-98 SH_CLERK         3000                       124            50
+
+107 rows selected.
+
+SQL> conn scott
+Enter password:
+Connected.
+SQL>
+SQL> select * from tab;
+
+TNAME                          TABTYPE  CLUSTERID
+------------------------------ ------- ----------
+DEPT                           TABLE
+EMP                            TABLE
+BONUS                          TABLE
+SALGRADE                       TABLE
+
+SQL> conn hr
+Enter password:
+Connected.
+SQL>
+SQL>
+SQL> select first_name|| ' '|| last_name
+  2  from employees;
+
+FIRST_NAME||''||LAST_NAME
+----------------------------------------------
+Ellen Abel
+Sundar Ande
+Mozhe Atkinson
+David Austin
+Hermann Baer
+Shelli Baida
+Amit Banda
+Elizabeth Bates
+Sarah Bell
+David Bernstein
+Laura Bissot
+Harrison Bloom
+Alexis Bull
+Anthony Cabrio
+Gerald Cambrault
+Nanette Cambrault
+John Chen
+Kelly Chung
+Karen Colmenares
+Curtis Davies
+Lex De Haan
+Julia Dellinger
+Jennifer Dilly
+Louise Doran
+Bruce Ernst
+Alberto Errazuriz
+Britney Everett
+Daniel Faviet
+Pat Fay
+Kevin Feeney
+Jean Fleaur
+Tayler Fox
+Adam Fripp
+Timothy Gates
+Ki Gee
+Girard Geoni
+William Gietz
+Douglas Grant
+Kimberely Grant
+Nancy Greenberg
+Danielle Greene
+Peter Hall
+Michael Hartstein
+Shelley Higgins
+Guy Himuro
+Alexander Hunold
+Alyssa Hutton
+Charles Johnson
+Vance Jones
+Payam Kaufling
+Alexander Khoo
+Janette King
+Steven King
+Neena Kochhar
+Sundita Kumar
+Renske Ladwig
+James Landry
+David Lee
+Jack Livingston
+Diana Lorentz
+Jason Mallin
+Steven Markle
+James Marlow
+Mattea Marvins
+Randall Matos
+Susan Mavris
+Samuel McCain
+Allan McEwen
+Irene Mikkilineni
+Kevin Mourgos
+Julia Nayer
+Donald OConnell
+Christopher Olsen
+TJ Olson
+Lisa Ozer
+Karen Partners
+Valli Pataballa
+Joshua Patel
+Randall Perkins
+Hazel Philtanker
+Luis Popp
+Trenna Rajs
+Den Raphaely
+Michael Rogers
+John Russell
+Nandita Sarchand
+Ismael Sciarra
+John Seo
+Sarath Sewall
+Lindsey Smith
+William Smith
+Stephen Stiles
+Martha Sullivan
+Patrick Sully
+Jonathon Taylor
+Winston Taylor
+Sigal Tobias
+Peter Tucker
+Oliver Tuvault
+Jose Manuel Urman
+Peter Vargas
+Clara Vishney
+Shanta Vollman
+Alana Walsh
+Matthew Weiss
+Jennifer Whalen
+Eleni Zlotkey
+
+107 rows selected.
+
+SQL> SQL> select first_name||' '||last_name as complete_name
+  2  from employees;
+
+COMPLETE_NAME
+----------------------------------------------
+Ellen Abel
+Sundar Ande
+Mozhe Atkinson
+David Austin
+Hermann Baer
+Shelli Baida
+Amit Banda
+Elizabeth Bates
+Sarah Bell
+David Bernstein
+Laura Bissot
+Harrison Bloom
+Alexis Bull
+Anthony Cabrio
+Gerald Cambrault
+Nanette Cambrault
+John Chen
+Kelly Chung
+Karen Colmenares
+Curtis Davies
+Lex De Haan
+Julia Dellinger
+Jennifer Dilly
+Louise Doran
+Bruce Ernst
+Alberto Errazuriz
+Britney Everett
+Daniel Faviet
+Pat Fay
+Kevin Feeney
+Jean Fleaur
+Tayler Fox
+Adam Fripp
+Timothy Gates
+Ki Gee
+Girard Geoni
+William Gietz
+Douglas Grant
+Kimberely Grant
+Nancy Greenberg
+Danielle Greene
+Peter Hall
+Michael Hartstein
+Shelley Higgins
+Guy Himuro
+Alexander Hunold
+Alyssa Hutton
+Charles Johnson
+Vance Jones
+Payam Kaufling
+Alexander Khoo
+Janette King
+Steven King
+Neena Kochhar
+Sundita Kumar
+Renske Ladwig
+James Landry
+David Lee
+Jack Livingston
+Diana Lorentz
+Jason Mallin
+Steven Markle
+James Marlow
+Mattea Marvins
+Randall Matos
+Susan Mavris
+Samuel McCain
+Allan McEwen
+Irene Mikkilineni
+Kevin Mourgos
+Julia Nayer
+Donald OConnell
+Christopher Olsen
+TJ Olson
+Lisa Ozer
+Karen Partners
+Valli Pataballa
+Joshua Patel
+Randall Perkins
+Hazel Philtanker
+Luis Popp
+Trenna Rajs
+Den Raphaely
+Michael Rogers
+John Russell
+Nandita Sarchand
+Ismael Sciarra
+John Seo
+Sarath Sewall
+Lindsey Smith
+William Smith
+Stephen Stiles
+Martha Sullivan
+Patrick Sully
+Jonathon Taylor
+Winston Taylor
+Sigal Tobias
+Peter Tucker
+Oliver Tuvault
+Jose Manuel Urman
+Peter Vargas
+Clara Vishney
+Shanta Vollman
+Alana Walsh
+Matthew Weiss
+Jennifer Whalen
+Eleni Zlotkey
+
+______________________________________________________________________________________________________________________________________________________________
+
+conn : scott
+password:
+connected
+
+
+ select *
+  2  from emp e;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+14 rows selected.
+
+ select e.*, e.ename
+  2  from emp e;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO ENAME
+---------- ---------- --------- ---------- --------- ---------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30 MARTIN
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20 FORD
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20 SMITH
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30 ALLEN
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30 WARD
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20 JONES
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30 BLAKE
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10 CLARK
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20 SCOTT
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10 KING
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30 TURNER
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20 ADAMS
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30 JAMES
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10 MILLER
+
+14 rows selected .
+
+ select ename name, 'getting a sal of'|| sal salary
+  2  from emp;
+
+NAME       SALARY
+---------- --------------------------------------------------------
+MARTIN     getting a sal of1250
+FORD       getting a sal of3000
+SMITH      getting a sal of800
+ALLEN      getting a sal of1600
+WARD       getting a sal of1250
+JONES      getting a sal of2975
+BLAKE      getting a sal of2850
+CLARK      getting a sal of2450
+SCOTT      getting a sal of3000
+KING       getting a sal of5000
+TURNER     getting a sal of1500
+ADAMS      getting a sal of1100
+JAMES      getting a sal of950
+MILLER     getting a sal of1300
+
+14 rows selected.
+
+SQL> set lines 400 pages 400;
+SQL>
+SQL> select ename employee, ' working as a' || job depatment
+  2  from emp;
+
+EMPLOYEE   DEPATMENT
+---------- ----------------------
+MARTIN      working as aSALESMAN
+FORD        working as aANALYST
+SMITH       working as aCLERK
+ALLEN       working as aSALESMAN
+WARD        working as aSALESMAN
+JONES       working as aMANAGER
+BLAKE       working as aMANAGER
+CLARK       working as aMANAGER
+SCOTT       working as aANALYST
+KING        working as aPRESIDENT
+TURNER      working as aSALESMAN
+ADAMS       working as aCLERK
+JAMES       working as aCLERK
+MILLER      working as aCLERK
+
+14 rows selected.
+
+SQL>
+SQL> select ename name, ' employee number is'|| empno id, 'getting a sal of'|| sal salary
+  2  from emp;
+
+NAME       ID                                                          SALARY
+---------- ----------------------------------------------------------- --------------------------------------------------------
+MARTIN      employee number is7654                                     getting a sal of1250
+FORD        employee number is7902                                     getting a sal of3000
+SMITH       employee number is7369                                     getting a sal of800
+ALLEN       employee number is7499                                     getting a sal of1600
+WARD        employee number is7521                                     getting a sal of1250
+JONES       employee number is7566                                     getting a sal of2975
+BLAKE       employee number is7698                                     getting a sal of2850
+CLARK       employee number is7782                                     getting a sal of2450
+SCOTT       employee number is7788                                     getting a sal of3000
+KING        employee number is7839                                     getting a sal of5000
+TURNER      employee number is7844                                     getting a sal of1500
+ADAMS       employee number is7876                                     getting a sal of1100
+JAMES       employee number is7900                                     getting a sal of950
+MILLER      employee number is7934                                     getting a sal of1300
+
+14 rows selecte
+
+
+SQL>
+SQL>
+SQL>  select ename name, ' workinng in a department' || job department , ' and department no is'|| deptno roomno
+  2  from emp;
+
+NAME       DEPARTMENT                         ROOMNO
+---------- ---------------------------------- -------------------------------------------------------------
+MARTIN      workinng in a departmentSALESMAN   and department no is30
+FORD        workinng in a departmentANALYST    and department no is20
+SMITH       workinng in a departmentCLERK      and department no is20
+ALLEN       workinng in a departmentSALESMAN   and department no is30
+WARD        workinng in a departmentSALESMAN   and department no is30
+JONES       workinng in a departmentMANAGER    and department no is20
+BLAKE       workinng in a departmentMANAGER    and department no is30
+CLARK       workinng in a departmentMANAGER    and department no is10
+SCOTT       workinng in a departmentANALYST    and department no is20
+KING        workinng in a departmentPRESIDENT  and department no is10
+TURNER      workinng in a departmentSALESMAN   and department no is30
+ADAMS       workinng in a departmentCLERK      and department no is20
+JAMES       workinng in a departmentCLERK      and department no is30
+MILLER      workinng in a departmentCLERK      and department no is10
+
+14 rows selected.
+
+SQL>
+SQL>
+SQL> select ename name, ' join on'|| hiredate join
+  2  from emp;
+
+NAME       JOIN
+---------- -----------------
+MARTIN      join on28-SEP-81
+FORD        join on03-DEC-81
+SMITH       join on17-DEC-80
+ALLEN       join on20-FEB-81
+WARD        join on22-FEB-81
+JONES       join on02-APR-81
+BLAKE       join on01-MAY-81
+CLARK       join on09-JUN-81
+SCOTT       join on19-APR-87
+KING        join on17-NOV-81
+TURNER      join on08-SEP-81
+ADAMS       join on23-MAY-87
+JAMES       join on03-DEC-81
+MILLER      join on23-JAN-82
+
+14 rows selected.
+
+SQL>
+
+SQL>
+SQL> select *
+  2  from emp
+  3  where deptno = 20;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+
+SQL>
+SQL> select *
+  2  from emp
+  3  where ename = 'SMITH';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+
+SQL>
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB = 'CLERK';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+___________________________________________________________________________________________________________________________________________________________________
+
+Microsoft Windows [Version 10.0.26300.10075]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Windows\System32>SQLPLUS
+
+SQL*Plus: Release 10.2.0.1.0 - Production on Wed Nov 25 09:15:01 2026
+
+Copyright (c) 1982, 2005, Oracle.  All rights reserved.
+
+Enter user-name: SCOTT
+Enter password:
+
+Connected to:
+Oracle Database 10g Enterprise Edition Release 10.2.0.1.0 - Production
+With the Partitioning, OLAP and Data Mining options
+
+SQL> SET LINES 300 PAGES 300;
+SQL>
+SQL> SELECT * FROM EMP;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+14 rows selected.
+
+SQL>
+SQL> SELECT SAL FROM EMP
+  2  WHERE SAL>1000;
+
+       SAL
+----------
+      1250
+      3000
+      1600
+      1250
+      2975
+      2850
+      2450
+      3000
+      5000
+      1500
+      1100
+      1300
+
+12 rows selected.
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE DEPTNO !=30;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+8 rows selected.
+
+
+SQL> SELECT * FROM EMP
+  2  WHERE SAL <3000;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+11 rows selected.
+
+SQL>
+SQL> SELECT JOB,ENAME
+  2  FROM EMP
+  3  WHERE DEPTNO =20;
+
+JOB       ENAME
+--------- ----------
+ANALYST   FORD
+CLERK     SMITH
+MANAGER   JONES
+ANALYST   SCOTT
+CLERK     ADAMS
+
+SQL>
+SQL>
+
+
+SQL> SELECT * FROM EMP
+  2  WHERE SAL > 1000;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+12 rows selected.
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE JOB ='SALESMAN';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE MGR =7698;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE DEPTNO  = 30;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+
+6 rows selected.
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE JOB != 'MANAGER';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+11 rows selected.
+
+SQL>
+SQL> SELECT ENAME, JOB, SAL
+  2  FROM EMP
+  3  WHERE SAL > 2000;
+
+ENAME      JOB              SAL
+---------- --------- ----------
+FORD       ANALYST         3000
+JONES      MANAGER         2975
+BLAKE      MANAGER         2850
+CLARK      MANAGER         2450
+SCOTT      ANALYST         3000
+KING       PRESIDENT       5000
+
+6 rows selected.
+
+SQL>
+SQL>
+SQL>
+SQL> SELECT ENAME,JOB, (SAL+(SAL*0.4))
+  2  FROM EMP
+  3  WHERE JOB = 'MANAGER';
+
+ENAME      JOB       (SAL+(SAL*0.4))
+---------- --------- ---------------
+JONES      MANAGER              4165
+BLAKE      MANAGER              3990
+CLARK      MANAGER              3430
+
+SQL>
+SQL> SELECT ENAME , (SAL*12) "ANNUAL SAL", SAL
+  2  FROM EMP
+  3  WHERE DEPTNO = 20;
+
+ENAME      ANNUAL SAL        SAL
+---------- ---------- ----------
+FORD            36000       3000
+SMITH            9600        800
+JONES           35700       2975
+SCOTT           36000       3000
+ADAMS           13200       1100
+
+SQL> SELECT ENAME , (SAL*12) "ANNUAL SAL", DEPTNO
+  2  FROM EMP
+  3  WHERE DEPTNO = 20;
+
+ENAME      ANNUAL SAL     DEPTNO
+---------- ---------- ----------
+FORD            36000         20
+SMITH            9600         20
+JONES           35700         20
+SCOTT           36000         20
+ADAMS           13200         20
+
+SQL>
+SQL> SELECT ENAME, (SAL-200) "CURRENT SAL", JOB
+  2  FROM EMP
+  3  WHERE JOB ='MANAGER';
+
+ENAME      CURRENT SAL JOB
+---------- ----------- ---------
+JONES             2775 MANAGER
+BLAKE             2650 MANAGER
+CLARK             2250 MANAGER
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE HIREDATE > '01-JAN-81';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+13 rows selected.
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE SAL < 3000;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+11 rows selected.
+
+SQL> SELECT * FROM EMP
+  2  WHERE SAL <= 3000;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+13 rows selected.
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE DEPTNO IN (20,30);
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+
+11 rows selected.
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE DEPTNO = 20
+  3  OR
+  4  DEPTNO =30;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+
+11 rows selected.
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE DEPTNO IN (20,30);
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+
+11 rows selected.
+
+SQL>
+
+
+SQL> SELECT * FROM EMP
+  2  WHERE JOB = 'SALESMAN'
+  3  OR
+  4  JOB = ' MANAGER'
+  5  OR JOB =' CLERK';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+
+SQL>
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE ENAME IN ('SMITH', 'ALLEN');
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+
+SQL>
+SQL>
+
+_____________________________________________________________________________________________________________________________________________________________________________
+
+
+Microsoft Windows [Version 10.0.26300.10075]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Windows\System32>SQLPLUS
+
+SQL*Plus: Release 10.2.0.1.0 - Production on Thu Nov 26 09:16:47 2026
+
+Copyright (c) 1982, 2005, Oracle.  All rights reserved.
+
+Enter user-name: SCOTT
+Enter password:
+
+Connected to:
+Oracle Database 10g Enterprise Edition Release 10.2.0.1.0 - Production
+With the Partitioning, OLAP and Data Mining options
+
+SQL> SET LINES 300 PAGES 300;
+SQL> SELECT * FROM EMP;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+14 rows selected.
+
+SQL> SELECT DISTINCT SAL
+  2  FROM EMP
+  3  ;
+
+       SAL
+----------
+      2450
+      5000
+      1300
+      1250
+      2850
+      2975
+      1100
+      3000
+       800
+      1600
+      1500
+       950
+
+12 rows selected.
+
+SQL> SELECT SAL FROM EMP;
+
+       SAL
+----------
+      1250
+      3000
+       800
+      1600
+      1250
+      2975
+      2850
+      2450
+      3000
+      5000
+      1500
+      1100
+       950
+      1300
+
+14 rows selected.
+
+SQL>
+SQL> SELECT ENAME,SAL,JOB
+  2  FROM EMP
+  3  ORDER BY SAL DESC;
+
+ENAME             SAL JOB
+---------- ---------- ---------
+KING             5000 PRESIDENT
+FORD             3000 ANALYST
+SCOTT            3000 ANALYST
+JONES            2975 MANAGER
+BLAKE            2850 MANAGER
+CLARK            2450 MANAGER
+ALLEN            1600 SALESMAN
+TURNER           1500 SALESMAN
+MILLER           1300 CLERK
+WARD             1250 SALESMAN
+MARTIN           1250 SALESMAN
+ADAMS            1100 CLERK
+JAMES             950 CLERK
+SMITH             800 CLERK
+
+14 rows selected.
+
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE DEPTNO IN (10,30);
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+9 rows selected.
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE DEPTNO =10
+  4  OR
+  5  DEPTNO =30;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+9 rows selected.
+
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE ENAME ='SMITH' OR ENAME= 'ALLEN' OR ENAME='WARD';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE SAL >1000
+  4  AND
+  5  SAL<=2000;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+6 rows selected.
+
+SQL>
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE SAL >1000
+  4  AND
+  5  JOB ='SALESMAN';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE NOT DEPTNO=30;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+8 rows selected.
+
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE DEPTNO IN (10,30)
+  4  AND
+  5  SAL>1000;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+8 rows selected.
+
+SQL>
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE SAL >1000
+  3  AND SAL <=3000
+  4  AND JOB='SALESMAN';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE SAL >1000
+  3  AND SAL <=3000
+  4  AND JOB='SALESMAN'
+  5  AND
+  6  JOB='MANAGER';
+
+no rows selected
+
+SQL>
+SQL>
+SQL>
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE DEPTNO !=10
+  4  AND
+  5  DEPTNO !=30;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE NOT (DEPTNO=10 OR DEPTNO=30);
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE NOT DEPTNO=10
+  4  AND
+  5  NOT DEPTNO=30;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE NOT(MGR=7839 OR MGR=7698);
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+SQL>
+SQL>
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE ENAME='SMITH'
+  3  OR ENAME='WARD'
+  4  OR ENAME='ALLEN'
+  5  AND DEPTNO!=10;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+
+SQL>
+SQL>
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE HIREDATE >='01-JAN-80'
+  3  AND
+  4  HIREDATE <= '01-JAN-83'
+  5  AND SAL>1000
+  6  AND JOB!='CLERK';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+
+9 rows selected.
+
+SQL>
+SQL>
+SQL> SELECT ENAME ,JOB, (SAL*1.5) HIKE
+  2  FROM EMP
+  3  WHERE JOB ='SALEMAN'
+  4  OR JOB ='MANAGER';
+
+ENAME      JOB             HIKE
+---------- --------- ----------
+JONES      MANAGER       4462.5
+BLAKE      MANAGER         4275
+CLARK      MANAGER         3675
+
+SQL> SELECT ENAME ,JOB, (SAL*1.5) HIKE
+  2  FROM EMP
+  3  WHERE JOB ='SALEMAN'
+  4  OR JOB ='MANAGER';
+
+ENAME      JOB             HIKE
+---------- --------- ----------
+JONES      MANAGER       4462.5
+BLAKE      MANAGER         4275
+CLARK      MANAGER         3675
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE HIREDATE >='01-JAN-80'
+  3  AND
+  4  HIREDATE <= '01-JAN-83'
+  5  AND SAL>1000
+  6  AND JOB!='CLERK';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+
+9 rows selected.
+
+SQL>
+SQL>
+SQL> SELECT ENAME, JOB, (SAL+10000) BONOUS
+  2  FROM EMP
+  3  WHERE DEPTNO IN (10,30)
+  4  ;
+
+ENAME      JOB           BONOUS
+---------- --------- ----------
+MARTIN     SALESMAN       11250
+ALLEN      SALESMAN       11600
+WARD       SALESMAN       11250
+BLAKE      MANAGER        12850
+CLARK      MANAGER        12450
+KING       PRESIDENT      15000
+TURNER     SALESMAN       11500
+JAMES      CLERK          10950
+MILLER     CLERK          11300
+
+9 rows selected.
+
+SQL>
+SQL>
+
+SQL> SELECT * FROM EMP
+  2  WHERE DEPTNO IN(10,20,30)
+  3  AND
+  4  JOB != 'MANAGER'
+  5  OR JOB!= 'SALESMAN';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+14 rows selected.
+
+____________________________________________________________________________________________________________________________________________________________________________
+
+
+Microsoft Windows [Version 10.0.26300.10075]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Windows\System32>SQLPLUS
+
+SQL*Plus: Release 10.2.0.1.0 - Production on Thu Nov 26 11:41:49 2026
+
+Copyright (c) 1982, 2005, Oracle.  All rights reserved.
+
+Enter user-name: SCOTT
+Enter password:
+
+Connected to:
+Oracle Database 10g Enterprise Edition Release 10.2.0.1.0 - Production
+With the Partitioning, OLAP and Data Mining options
+
+SQL> SET LINES 500 PAGES 500;
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE (DEPTNO =10 OR DEPTNO =30)
+  3  AND SAL>1000;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+8 rows selected.
+
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE (JOB='SALESMAN' OR JOB= 'CLERK' OR JOB='MANAGER')
+  3  AND DEPTNO !=20;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+8 rows selected.
+
+SQL> SELECT * FROM EMP
+  2  WHERE (JOB='SALESMAN' OR JOB= 'CLERK' OR JOB='MANAGER')
+  3  AND NOT DEPTNO = 20;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+8 rows selected.
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE SAL> 1000
+  3  AND SAL <=3000
+  4  AND (JOB='SALESMAN' OR JOB='MANAGER');
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+
+7 rows selected.
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE DEPTNO != 10
+  3  AND DEPTNO! =30;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE MGR != 7698
+  3  AND MGR != 7839;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE NOT (MGR = 7698 OR MGR =7839);
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+SQL>
+
+SQL> SELECT * FROM EMP
+  2  WHERE (ENAME = 'SMITH' OR ENAME ='WARD' OR ENAME='ALLEN')
+  3  AND DEPTNO !=10;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+
+SQL> SELECT * FROM EMP
+  2  WHERE (ENAME = 'SMITH' OR ENAME ='WARD' OR ENAME='ALLEN')
+  3  AND NOT DEPTNO =10;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+
+SQL>
+
+
+SQL> SELECT * FROM EMP
+  2  WHERE HIREDATE >= '01-JAN-80'
+  3  AND HIREDATE <='01-JAN-83'
+  4  AND SAL> 1000
+  5  AND NOT JOB = 'CLERK';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+
+9 rows selected.
+
+SQL>
+SQL> SELECT ENAME ,JOB,(SAL*1.5) AS HIKE
+  2  FROM EMP;
+
+ENAME      JOB             HIKE
+---------- --------- ----------
+MARTIN     SALESMAN        1875
+FORD       ANALYST         4500
+SMITH      CLERK           1200
+ALLEN      SALESMAN        2400
+WARD       SALESMAN        1875
+JONES      MANAGER       4462.5
+BLAKE      MANAGER         4275
+CLARK      MANAGER         3675
+SCOTT      ANALYST         4500
+KING       PRESIDENT       7500
+TURNER     SALESMAN        2250
+ADAMS      CLERK           1650
+JAMES      CLERK           1425
+MILLER     CLERK           1950
+
+14 rows selected.
+
+SQL> SELECT ENAME ,JOB,(SAL*1.5) AS HIKE
+  2  FROM EMP
+  3  WHERE JOB = 'SALESMAN'
+  4  OR
+  5  JOB = 'MANAGER';
+
+ENAME      JOB             HIKE
+---------- --------- ----------
+MARTIN     SALESMAN        1875
+ALLEN      SALESMAN        2400
+WARD       SALESMAN        1875
+JONES      MANAGER       4462.5
+BLAKE      MANAGER         4275
+CLARK      MANAGER         3675
+TURNER     SALESMAN        2250
+
+7 rows selected.
+
+SQL>
+SQL> SELECT * FROM EMP
+  2  WHERE (DEPTNO = 10 OR DEPTNO = 20 OR DEPTNO = 30)
+  3  AND (SAL > 1000 AND SAL <=3000)
+  4  AND NOT MGR =7698;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+7 rows selected.
+
+SQL>
+SQL>
+SQL> SELECT ENAME , JOB, (SAL + 10000) AS BONOUS
+  2  FROM EMP
+  3  WHERE (DEPTNO=10 OR DEPTNO=30);
+
+ENAME      JOB           BONOUS
+---------- --------- ----------
+MARTIN     SALESMAN       11250
+ALLEN      SALESMAN       11600
+WARD       SALESMAN       11250
+BLAKE      MANAGER        12850
+CLARK      MANAGER        12450
+KING       PRESIDENT      15000
+TURNER     SALESMAN       11500
+JAMES      CLERK          10950
+MILLER     CLERK          11300
+
+9 rows selected.
+
+SQL>
+
+SQL> SELECT * FROM EMP
+  2  WHERE (DEPTNO =10 OR DEPTNO= 20 OR DEPTNO = 30)
+  3  AND NOT (JOB = 'SALESMAN' OR JOB ='MANAGER');
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+7 rows selected.
+
+SQL>
+
+SQL> SELECT E.ENAME,D.DNAME,D.LOC
+  2  FROM EMP E
+  3  JOIN DEPT D ON E.DEPTNO=D.DEPTNO
+  4  ORDER BY D.DNAME,E.ENAME;
+
+ENAME      DNAME          LOC
+---------- -------------- -------------
+CLARK      ACCOUNTING     NEW YORK
+KING       ACCOUNTING     NEW YORK
+MILLER     ACCOUNTING     NEW YORK
+ADAMS      RESEARCH       DALLAS
+FORD       RESEARCH       DALLAS
+JONES      RESEARCH       DALLAS
+SCOTT      RESEARCH       DALLAS
+SMITH      RESEARCH       DALLAS
+ALLEN      SALES          CHICAGO
+BLAKE      SALES          CHICAGO
+JAMES      SALES          CHICAGO
+MARTIN     SALES          CHICAGO
+TURNER     SALES          CHICAGO
+WARD       SALES          CHICAGO
+
+14 rows selected.
+
+____________________________________________________________________________________________________________________________________________________________________________
+
+
+Microsoft Windows [Version 10.0.26300.10075]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Windows\System32>SQLPLUS
+
+SQL*Plus: Release 10.2.0.1.0 - Production on Fri Nov 27 09:07:12 2026
+
+Copyright (c) 1982, 2005, Oracle.  All rights reserved.
+
+Enter user-name: SCOTT
+Enter password:
+
+Connected to:
+Oracle Database 10g Enterprise Edition Release 10.2.0.1.0 - Production
+With the Partitioning, OLAP and Data Mining options
+
+SQL> SET LINES 500 PAGES 500
+SQL>
+SQL> SELECT * FROM EMP;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+14 rows selected.
+
+SQL> SELECT * FROM DEPT;
+
+    DEPTNO DNAME          LOC
+---------- -------------- -------------
+        10 ACCOUNTING     NEW YORK
+        20 RESEARCH       DALLAS
+        30 SALES          CHICAGO
+        40 OPERATIONS     BOSTON
+SQL>
+SQL>
+SQL>
+
+SQL> SELECT ENAME ,JOB ,SAL
+  2  FROM EMP
+  3  ORDER BY SAL DESC;
+
+ENAME      JOB              SAL
+---------- --------- ----------
+KING       PRESIDENT       5000
+FORD       ANALYST         3000
+SCOTT      ANALYST         3000
+JONES      MANAGER         2975
+BLAKE      MANAGER         2850
+CLARK      MANAGER         2450
+ALLEN      SALESMAN        1600
+TURNER     SALESMAN        1500
+MILLER     CLERK           1300
+WARD       SALESMAN        1250
+MARTIN     SALESMAN        1250
+ADAMS      CLERK           1100
+JAMES      CLERK            950
+SMITH      CLERK            800
+
+14 rows selected.
+
+SQL> SELECT ENAME ,JOB ,SAL
+  2  FROM EMP
+  3  ORDER BY SAL;
+
+ENAME      JOB              SAL
+---------- --------- ----------
+SMITH      CLERK            800
+JAMES      CLERK            950
+ADAMS      CLERK           1100
+MARTIN     SALESMAN        1250
+WARD       SALESMAN        1250
+MILLER     CLERK           1300
+TURNER     SALESMAN        1500
+ALLEN      SALESMAN        1600
+CLARK      MANAGER         2450
+BLAKE      MANAGER         2850
+JONES      MANAGER         2975
+SCOTT      ANALYST         3000
+FORD       ANALYST         3000
+KING       PRESIDENT       5000
+
+14 rows selected.
+
+SQL> SELECT SAL FROM EMP
+  2  ORDER BY SAL;
+
+       SAL
+----------
+       800
+       950
+      1100
+      1250
+      1250
+      1300
+      1500
+      1600
+      2450
+      2850
+      2975
+      3000
+      3000
+      5000
+
+14 rows selected.
+
+SQL> SELECT DISTINCT SAL
+  2  FROM EMP;
+
+       SAL
+----------
+      2450
+      5000
+      1300
+      1250
+      2850
+      2975
+      1100
+      3000
+       800
+      1600
+      1500
+       950
+
+12 rows selected.
+
+SQL> SELECT * FROM EMP;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+14 rows selected.
+
+SQL> SELECT DISTINCT JOB
+  2  FROM EMP;
+
+JOB
+---------
+SALESMAN
+CLERK
+PRESIDENT
+MANAGER
+ANALYST
+_____________________________________________________________________________________________________________________________________________________
+
+SQL>
+SQL>
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB = 'CLERK'
+  4  AND SAL <1500;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+SQL> 
+SQL> SELECT ENAME,HIREDATE
+  2  FROM EMP
+  3  WHERE JOB ='MANAGER'
+  4  AND DEPTNO=30;
+
+ENAME      HIREDATE
+---------- ---------
+BLAKE      01-MAY-81
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT EMP.*,(SAL*12) ANNUAL_SAL
+  2  FROM EMP
+  3  WHERE DEPTNO =30
+  4  AND JOB='SALESMAN'
+  5* AND (SAL*12)>14000
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO ANNUAL_SAL
+---------- ---------- --------- ---------- --------- ---------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30      15000
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30      19200
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30      15000
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30      18000
+
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE DEPTNO =30
+  4  OR JOB ='ANALYST';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+
+8 rows selected.
+
+
+SQL>
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE SAL <1100
+  4  AND JOB='CLERK';
+
+ENAME
+----------
+SMITH
+JAMES
+
+SQL> SELECT ENAME,SAL,DEPTNO
+  2  FROM EMP
+  3  WHERE DEPTNO =20
+  4  AND SAL >1100
+  5  AND (SAL*12)>12000;
+
+ENAME             SAL     DEPTNO
+---------- ---------- ----------
+FORD             3000         20
+JONES            2975         20
+SCOTT            3000         20
+
+SQL>
+SQL> SELECT EMPNO,ENAME
+  2  FROM EMP
+  3  WHERE JOB ='MANAGER'
+  4  AND DEPTNO =20;
+
+     EMPNO ENAME
+---------- ----------
+      7566 JONES
+SQL>
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE DEPTNO =20
+  4  OR DEPTNO =30;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+
+11 rows selected.
+
+
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE DEPTNO =20
+  4  AND JOB ='ANALYST';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20
+
+SQL>
+SQL>
+
+
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB ='PRESIDENT'
+  4  AND SAL =5000;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+
+SQL>
+
+SQL>
+SQL> SELECT ENAME,DEPTNO,JOB
+  2  FROM EMP
+  3  WHERE JOB ='CLERK'
+  4  AND DEPTNO =10
+  5  OR DEPTNO=20;
+
+ENAME          DEPTNO JOB
+---------- ---------- ---------
+FORD               20 ANALYST
+SMITH              20 CLERK
+JONES              20 MANAGER
+SCOTT              20 ANALYST
+ADAMS              20 CLERK
+MILLER             10 CLERK
+
+6 rows selected.
+
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE (JOB = 'CLERK' OR JOB ='MANAGER')
+  4  AND DEPTNO=10;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+SQL>
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE DEPTNO =10 OR DEPTNO =20
+  4  OR DEPTNO =30 OR DEPTNO =40;
+
+ENAME
+----------
+MARTIN
+FORD
+SMITH
+ALLEN
+WARD
+JONES
+BLAKE
+CLARK
+SCOTT
+KING
+TURNER
+ADAMS
+JAMES
+MILLER
+
+14 rows selected.
+
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE EMPNO =7902
+  4  OR EMPNO=7839;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20
+
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB = 'MANAGER'
+  4  OR JOB= 'SALESMAN'
+  5  OR JOB ='CLERK';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+11 rows selected.
+
+SQL>
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE HIREDATE > '31-DEC-1981'
+  4  AND HIREDATE <'01-JAN-87';
+
+ENAME
+----------
+MILLER
+
+SQL>
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE SAL> 1250
+  4  AND SAL<3000;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10
+
+6 rows selected.
+
+SQL>
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE HIREDATE > '31-DEC-1981'
+  4  AND
+  5  DEPTNO =10
+  6  OR DEPTNO =30;
+
+ENAME
+----------
+MARTIN
+ALLEN
+WARD
+BLAKE
+TURNER
+JAMES
+MILLER
+
+7 rows selected.
+
+SQL>
+SQL> SELECT ENAME,(SAL*12) ANNUAL_SAL
+  2  FROM EMP
+  3  WHERE (JOB='MANAGER'
+  4  OR JOB='CLERK')
+  5  AND
+  6  (DEPTNO=10
+  7  OR DEPTNO=30);
+
+ENAME      ANNUAL_SAL
+---------- ----------
+BLAKE           34200
+CLARK           29400
+JAMES           11400
+MILLER          15600
+
+SQL>
+SQL> SELECT EMP.*,(SAL*12) ANNUAL_SAL
+  2  FROM EMP
+  3  WHERE (SAL >=1000 AND SAL <=4000)
+  4  AND
+  5  (SAL*12)>15000;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO ANNUAL_SAL
+---------- ---------- --------- ---------- --------- ---------- ---------- ---------- ----------
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20      36000
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30      19200
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20      35700
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30      34200
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10      29400
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20      36000
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30      18000
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10      15600
+
+8 rows selected.
+
+SQL>
+
+ 
+
+
+
+
+
+
+
+

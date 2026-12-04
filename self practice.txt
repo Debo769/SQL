@@ -1,0 +1,259 @@
+SQL>
+SQL> SELECT ENAME,SAL,(SAL*12) ANNUAL_SAL
+  2  FROM EMP
+  3  WHERE DEPTNO IN (10,20)
+  4  AND SAL BETWEEN 1000 AND 3000
+  5  AND COMM IS NULL;
+
+ENAME             SAL ANNUAL_SAL
+---------- ---------- ----------
+FORD             3000      36000
+JONES            2975      35700
+CLARK            2450      29400
+SCOTT            3000      36000
+ADAMS            1100      13200
+MILLER           1300      15600
+
+6 rows selected.
+
+SQL>
+SQL> SELECT ENAME,JOB,MGR
+  2  FROM EMP
+  3  WHERE JOB IN ('CLERK' , 'ANALYST')
+  4  AND SAL NOT BETWEEN 1500 AND 3000
+  5  AND MGR IS NOT NULL;
+
+ENAME      JOB              MGR
+---------- --------- ----------
+SMITH      CLERK           7902
+ADAMS      CLERK           7788
+JAMES      CLERK           7698
+MILLER     CLERK           7782
+
+SQL>
+SQL> SELECT ENAME, HIREDATE,SAL
+  2  FROM EMP
+  3  WHERE DEPTNO NOT IN (10,30)
+  4  AND SAL BETWEEN 1000 AND 2500
+  5  AND COMM IS NOT NULL;
+
+no rows selected
+
+SQL> SELECT ENAME, JOB,(SAL*12) YSAL
+  2  FROM EMP
+  3  WHERE JOB IN ('MANAGER' , 'SALESMAN')
+  4  AND COMM IS NULL
+  5  AND SAL BETWEEN 1200 AND 3500;
+
+ENAME      JOB             YSAL
+---------- --------- ----------
+JONES      MANAGER        35700
+BLAKE      MANAGER        34200
+CLARK      MANAGER        29400
+
+SQL>
+SQL>
+SQL>
+SQL> SELECT ENAME,DEPTNO,(SAL*12) HYSAL
+  2  FROM EMP
+  3  WHERE DEPTNO IN (20,30)
+  4  AND MGR IS NOT NULL
+  5  AND SAL NOT BETWEEN 2000 AND 4000;
+
+ENAME          DEPTNO      HYSAL
+---------- ---------- ----------
+MARTIN             30      15000
+SMITH              20       9600
+ALLEN              30      19200
+WARD               30      15000
+TURNER             30      18000
+ADAMS              20      13200
+JAMES              30      11400
+
+7 rows selected.
+
+SQL>
+SQL> SELECT ENAME,JOB,SAL
+  2  FROM EMP
+  3  WHERE JOB NOT IN ('CLERK' ,'SALESMAN')
+  4  AND SAL BETWEEN 1000 AND 3000
+  5  AND COMM IS NULL;
+
+ENAME      JOB              SAL
+---------- --------- ----------
+FORD       ANALYST         3000
+JONES      MANAGER         2975
+BLAKE      MANAGER         2850
+CLARK      MANAGER         2450
+SCOTT      ANALYST         3000
+
+SQL>
+
+SQL>
+SQL> SELECT ENAME,HIREDATE,(SAL*3) QSAL
+  2  FROM EMP
+  3  WHERE DEPTNO IN (10,20)
+  4  AND SAL NOT BETWEEN 2000 AND 4000
+  5  AND MGR IS NOT NULL;
+
+ENAME      HIREDATE        QSAL
+---------- --------- ----------
+SMITH      17-DEC-80       2400
+ADAMS      23-MAY-87       3300
+MILLER     23-JAN-82       3900
+
+SQL>
+SQL> SELECT ENAME,JOB,COMM
+  2  FROM EMP
+  3  WHERE JOB IN ('ANALYST' ,'MANAGER')
+  4  AND COMM IS NOT NULL
+  5  AND SAL BETWEEN 1000 AND 5000;
+
+no rows selected
+
+SQL>
+SQL> SELECT ENAME, MGR, (SAL*12) YSAL
+  2  FROM EMP
+  3  WHERE DEPTNO NOT IN (10,20)
+  4  AND MGR IS NULL
+  5  AND SAL BETWEEN 1000 AND 6000;
+
+no rows selected
+
+SQL> SELECT ENAME,JOB,SAL
+  2  FROM EMP
+  3  WHERE JOB IN ('CLERK','SALESMAN')
+  4  AND MGR IS NOT NULL
+  5  AND SAL NOT BETWEEN 1000 AND 1500;
+
+ENAME      JOB              SAL
+---------- --------- ----------
+SMITH      CLERK            800
+ALLEN      SALESMAN        1600
+JAMES      CLERK            950
+
+SQL>
+SQL>
+SQL> SELECT ENAME,DEPTNO,(SAL*3) QSAL
+  2  FROM EMP
+  3  WHERE DEPTNO IN (10,30)
+  4  AND COMM IS NULL
+  5  AND SAL BETWEEN 2000 AND 5000;
+
+ENAME          DEPTNO       QSAL
+---------- ---------- ----------
+BLAKE              30       8550
+CLARK              10       7350
+KING               10      15000
+
+SQL>
+SQL> SELECT ENAME, JOB, (SAL*6) HSAL
+  2  FROM EMP
+  3  WHERE JOB NOT IN ('MANAGER' , 'ANALYST')
+  4  AND COMM IS NOT NULL
+  5  AND SAL NOT BETWEEN 1000 AND 2000;
+
+no rows selected
+
+SQL>
+SQL> SELECT ENAME,HIREDATE,SAL
+  2  FROM EMP
+  3  WHERE DEPTNO IN (20,30)
+  4  AND COMM IS NULL
+  5  AND SAL BETWEEN 800 AND 3000;
+
+ENAME      HIREDATE         SAL
+---------- --------- ----------
+FORD       03-DEC-81       3000
+SMITH      17-DEC-80        800
+JONES      02-APR-81       2975
+BLAKE      01-MAY-81       2850
+SCOTT      19-APR-87       3000
+ADAMS      23-MAY-87       1100
+JAMES      03-DEC-81        950
+
+7 rows selected.
+
+SQL>
+SQL> SELECT ENAME, JOB,MGR
+  2  FROM EMP
+  3  WHERE JOB IN ('CLERK' , 'MANAGER')
+  4  AND MGR IS NULL
+  5  AND SAL NOT BETWEEN 1000 AND 3000;
+
+no rows selected
+
+SQL>
+SQL> SELECT ENAME,COMM,(SAL*12) YSAL
+  2  FROM EMP
+  3  WHERE DEPTNO NOT IN (10,30)
+  4  AND COMM IS NOT NULL
+  5  AND SAL BETWEEN 1000 AND 3000;
+
+no rows selected
+
+SQL>
+SQL> SELECT ENAME,JOB,(SAL*3) QSAL
+  2  FROM EMP
+  3  WHERE JOB IN ('SALESMAN' ,'ANALYST')
+  4  AND MGR IS NOT NULL
+  5  AND SAL BETWEEN 1000 AND 4000;
+
+ENAME      JOB             QSAL
+---------- --------- ----------
+MARTIN     SALESMAN        3750
+FORD       ANALYST         9000
+ALLEN      SALESMAN        4800
+WARD       SALESMAN        3750
+SCOTT      ANALYST         9000
+TURNER     SALESMAN        4500
+
+6 rows selected.
+
+SQL>
+SQL> SELECT ENAME,DEPTNO,HIREDATE
+  2  FROM EMP
+  3  WHERE DEPTNO IN (10,20)
+  4  AND MGR IS NULL
+  5  AND SAL NOT BETWEEN 1000 AND 4000;
+
+ENAME          DEPTNO HIREDATE
+---------- ---------- ---------
+KING               10 17-NOV-81
+
+SQL>
+SQL> SELECT ENAME,JOB,(SAL*6) HSAL
+  2  FROM EMP
+  3  WHERE JOB NOT IN ('CLERK' , 'MANAGER')
+  4  AND COMM IS NULL
+  5  AND SAL BETWEEN 1500 AND 5000;
+
+ENAME      JOB             HSAL
+---------- --------- ----------
+FORD       ANALYST        18000
+SCOTT      ANALYST        18000
+KING       PRESIDENT      30000
+
+SQL>
+SQL> SELECT ENAME,SAL,COMM
+  2  FROM EMP
+  3  WHERE DEPTNO IN (20,30)
+  4  AND COMM IS NOT NULL
+  5  AND SAL NOT BETWEEN 1000 AND 2000;
+
+no rows selected
+
+
+SQL> SELECT ENAME,JOB,(SAL*12) YSAL
+  2  FROM EMP
+  3  WHERE JOB IN ('PRESIDENT' ,'MANAGER')
+  4  AND MGR IS NOT NULL
+  5  AND SAL BETWEEN 2000 AND 6000;
+
+ENAME      JOB             YSAL
+---------- --------- ----------
+JONES      MANAGER        35700
+BLAKE      MANAGER        34200
+CLARK      MANAGER        29400
+
+

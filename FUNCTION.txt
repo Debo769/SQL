@@ -1,0 +1,194 @@
+Connected to:
+Oracle Database 10g Enterprise Edition Release 10.2.0.1.0 - Production
+With the Partitioning, OLAP and Data Mining options
+
+SQL> SELECT COUNT (*)
+  2  FROM EMP
+  3  WHERE SAL <2000
+  4  AND DEPTNO =10;
+
+  COUNT(*)
+----------
+         1
+
+SQL>
+SQL> SELECT SUM (SAL)
+  2  FROM EMP
+  3  WHERE JOB IN 'CLERK';
+
+  SUM(SAL)
+----------
+      4150
+
+SQL>
+SQL> SELECT COUNT (ENAME)
+  2  FROM EMP
+  3  WHERE JOB IN ('CLERK','MANAGER');
+
+COUNT(ENAME)
+------------
+           7
+
+SQL>
+SQL> SELECT SUM (SAL)
+  2  FROM EMP
+  3  WHERE HIREDATE LIKE '%FEB%';
+
+  SUM(SAL)
+----------
+      2850
+
+SQL>
+SQL> SELECT COUNT (*)
+  2  FROM EMP
+  3  WHERE COMM IS NOT NULL
+  4  AND DEPTNO =30;
+
+  COUNT(*)
+----------
+         4
+
+SQL>
+SQL> SELECT AVG (SAL),SUM (SAL),COUNT (*),MAX (SAL)
+  2  FROM EMP
+  3  WHERE JOB ='PRESIDENT';
+
+  AVG(SAL)   SUM(SAL)   COUNT(*)   MAX(SAL)
+---------- ---------- ---------- ----------
+      5000       5000          1       5000
+
+SQL>
+SQL> SELECT COUNT (*)
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%A%';
+
+  COUNT(*)
+----------
+         7
+
+SQL>
+SQL> SELECT COUNT (*),SUM (SAL)
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%LL%';
+
+  COUNT(*)   SUM(SAL)
+---------- ----------
+         2       2900
+
+SQL>
+SQL> SELECT COUNT (DISTINCT DEPTNO)
+  2  FROM EMP;
+
+COUNT(DISTINCTDEPTNO)
+---------------------
+                    3
+
+SQL>
+SQL> SELECT SUM (SAL)
+  2  FFROM EMP
+  3  WHERE JOB = 'CLERK'
+  4  AND DEPTNO =30;
+FFROM EMP
+      *
+ERROR at line 2:
+ORA-00923: FROM keyword not found where expected
+
+
+SQL> SELECT SUM (SAL)
+  2  FROM EMP
+  3  WHERE JOB = 'CLERK'
+  4  AND DEPTNO =30;
+
+  SUM(SAL)
+----------
+       950
+
+SQL>
+SQL> SELECT MAX (SAL)
+  2  FROM EMP
+  3  WHERE JOB ='ANALYST';
+
+  MAX(SAL)
+----------
+      3000
+
+SQL>
+SQL> SELECT COUNT (DISTINCT SAL)
+  2  FROM EMP;
+
+COUNT(DISTINCTSAL)
+------------------
+                12
+
+SQL>
+SQL> SELECT COUNT (DISTINCT JOB)
+  2  FROM EMP;
+
+COUNT(DISTINCTJOB)
+------------------
+                 5
+
+SQL>
+SQL> SELECT AVG (SAL)
+  2  FROM EMP
+  3  WHERE JOB IN ('CLERK');
+
+  AVG(SAL)
+----------
+    1037.5
+
+SQL>
+SQL> SELECT MIN (SAL)
+  2  FROM EMP
+  3  WHERE DEPTNO =10
+  4  AND JOB IN ('MANAGER','CLERK');
+
+  MIN(SAL)
+----------
+      1300
+
+SQL>
+SQL> SELECT COUNT (*)
+  2  FROM EMP
+  3  WHERE COMM IS NOT NULL
+  4  GROUPBY DEPTNO
+  5  HAVING DEPTNO=30;
+GROUPBY DEPTNO
+*
+ERROR at line 4:
+ORA-00933: SQL command not properly ended
+
+
+SQL> SELECT COUNT (*)
+  2  FROM EMP
+  3  WHERE COMM IS NOT NULL
+  4  GROUP BY DEPTNO
+  5  HAVING DEPTNO=30;
+
+  COUNT(*)
+----------
+         4
+
+SQL> SELECT COUNT (*)
+  2  FROM EMP
+  3  WHERE SAL <2000
+  4  GROUB BY DEPTNO
+  5  HAVING DEPTNO =10;
+GROUB BY DEPTNO
+*
+ERROR at line 4:
+ORA-00933: SQL command not properly ended
+
+
+SQL> SELECT COUNT (*)
+  2  FROM EMP
+  3  WHERE SAL <2000
+  4  GROUP BY DEPTNO
+  5  HAVING DEPTNO =10;
+
+  COUNT(*)
+----------
+         1
+
+SQL>
+
